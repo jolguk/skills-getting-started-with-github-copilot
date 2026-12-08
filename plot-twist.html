@@ -57,7 +57,10 @@ function validState(value) {
 const $ = selector => document.querySelector(selector);
 const STORAGE_KEY = 'plot-twist-books-v1';
 const bundledCovers = JSON.parse($('#bundled-covers').textContent);
-const persiansSuggestion = { title: 'The Persians', author: 'Sanam Mahloudji', cover: '' };
+const additions = [
+  { flag: 'persiansAdded', title: 'The Persians', author: 'Sanam Mahloudji' },
+  { flag: 'johnOfJohnAdded', title: 'John of John', author: 'Douglas Stuart' },
+];
 const seeds = [
   ['Fruit Fly', 'Josh Silver', '1836431473'],
   ['Good People', 'Patmeena Sabit', '0593801067'],
@@ -65,7 +68,7 @@ const seeds = [
   ['The Reformatory', 'Tananarive Due', '1982188340'],
   ['The End of Everything', 'M. John Harrison', ''],
   ['The Vanishing Half', 'Brit Bennett', '0525536299'],
-  [persiansSuggestion.title, persiansSuggestion.author, ''],
+  ...additions.map(book => [book.title, book.author, '']),
 ];
 const knownCovers = [
   {
@@ -108,7 +111,7 @@ let books = Array.from({ length: SLOT_COUNT }, (_, index) => ({
     || (seeds[index]?.[2] ? `https://images-na.ssl-images-amazon.com/images/P/${seeds[index][2]}.01.L.jpg` : ''),
 }));
 let picks = [];
-let persiansAdded = true;
+const additionFlags = Object.fromEntries(additions.map(book => [book.flag, true]));
 let spinning = false;
 let rotation = 0;
 let activeSpinAnimation = null;
@@ -124,7 +127,7 @@ try {
     const state = JSON.parse(saved);
     if (!validState(state)) throw new Error('The saved lineup is not valid.');
     ({ books, picks } = state);
-    persiansAdded = state.persiansAdded === true;
+    for (const book of additions) additionFlags[book.flag] = state[book.flag] === true;
   }
 } catch (error) {
   console.error('Could not restore the saved book lineup:', error);
@@ -132,24 +135,28 @@ try {
 }
 
 let stateUpdated = false;
-if (!persiansAdded) {
-  const alreadyAdded = books.some(book => book.title.trim().toLowerCase().replace(/^the\s+/, '') === 'persians');
+const additionNotices = [];
+for (const suggestion of additions) {
+  if (additionFlags[suggestion.flag]) continue;
+  const normalize = title => title.trim().toLowerCase().replace(/\s+/g, ' ').replace(/^the /, '');
+  const alreadyAdded = books.some(book => normalize(book.title) === normalize(suggestion.title));
   if (alreadyAdded) {
-    persiansAdded = true;
+    additionFlags[suggestion.flag] = true;
     stateUpdated = true;
   } else {
     const emptySlot = books.find(book => !book.title.trim());
     if (emptySlot) {
-      Object.assign(emptySlot, persiansSuggestion);
-      lineupNotice = picks.length
-        ? 'The Persians has been added. A fresh round is ready for your updated lineup.'
-        : 'The Persians has been added to your lineup.';
+      Object.assign(emptySlot, { title: suggestion.title, author: suggestion.author, cover: '' });
+      additionNotices.push(picks.length
+        ? `${suggestion.title} has been added. A fresh round is ready for your updated lineup.`
+        : `${suggestion.title} has been added to your lineup.`);
       picks = [];
-      persiansAdded = true;
+      additionFlags[suggestion.flag] = true;
       stateUpdated = true;
     } else {
-      lineupNotice = 'Your lineup is full. Remove a suggestion and reload to add The Persians.';
+      additionNotices.push(`Your lineup is full. Remove a suggestion and reload to add ${suggestion.title}.`);
     }
+    lineupNotice = additionNotices.join(' ');
   }
 }
 books.forEach(book => {
@@ -172,7 +179,7 @@ function notify(message) {
 
 function save() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ books, picks, persiansAdded }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ books, picks, ...additionFlags }));
     return true;
   } catch (error) {
     console.error('Could not save the book lineup:', error);
@@ -534,7 +541,7 @@ else if (lineupNotice && migrationSaved) notify(lineupNotice);
       <div class="results-heading"><div class="results-title"><span class="eyebrow">THE NEXT CHAPTER</span><h2>Meet your next two reads.</h2></div><button class="text-button reset-button" id="reset-button" disabled><span aria-hidden="true">↻</span> Start a fresh round</button></div>
       <div class="result-grid"><div class="result-card" id="result-1"></div><div class="result-card" id="result-2"></div></div>
     </section>
-    <footer class="site-footer"><span>Less choosing. More reading.<small class="app-version">Version 1.3</small></span><span>Made for “just one more chapter” people. <span class="footer-flower">✳</span></span></footer>
+    <footer class="site-footer"><span>Less choosing. More reading.<small class="app-version">Version 1.4</small></span><span>Made for “just one more chapter” people. <span class="footer-flower">✳</span></span></footer>
   </main>
   <dialog id="edit-dialog">
     <form id="edit-form">
