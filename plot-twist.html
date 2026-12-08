@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f2">
+  <meta name="description" content="A little chance for your next chapter. Add your book club suggestions and spin to pick two different books.">
+  <title>Plot Twist — Your book club's next chapter</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>:root{--ink:#283c31;--muted:#7c8276;--green:#294c3d;--line:#e4e6dc;--paper:#f8f8f2;--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}button,input,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #c17c50;outline-offset:5px}button{color:inherit}button[hidden]{display:none}.site-header{max-width:1320px;margin:auto;height:102px;padding:0 56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:var(--serif);font-size:31px;letter-spacing:-1.3px;text-decoration:none;display:flex;align-items:center;gap:10px}.brand-mark{font-family:Georgia,serif;font-size:43px;line-height:1;color:#d07c51;letter-spacing:0}.brand-dot{color:#d07c51;margin-left:-9px}.header-right{display:flex;align-items:center;gap:38px}.header-note{font-size:10px;letter-spacing:1.55px;color:#8b8d7e;font-weight:600}.text-button{background:none;border:0;padding:5px 0;font-size:12px;font-weight:500;white-space:nowrap}.how-button{display:flex;align-items:center;gap:9px}.circle-question{display:grid;place-items:center;width:17px;height:17px;border:1px solid #7d8979;border-radius:50%;font-size:11px}main{max-width:1208px;margin:auto;padding:0 0 26px}.intro{position:relative;display:flex;align-items:center;justify-content:space-between;padding:51px 0 38px}.eyebrow{font-size:10px;font-weight:650;letter-spacing:1.7px;line-height:1.5}.intro .eyebrow{display:flex;align-items:center;gap:7px}.tiny-star{color:#bd7953;font-size:15px}h1{font-family:var(--serif);font-size:58px;font-weight:400;line-height:1.08;letter-spacing:-2px;margin:17px 0 17px}h1 em{font-weight:400;color:#65836b}.heading-spark{display:inline-block;font-size:52px;color:#b1bf92;margin-left:20px;vertical-align:middle;transform:rotate(12deg)}.intro p{font-size:13px;color:#7a8175;margin:0}.intro-note{display:flex;align-items:center;gap:9px;margin:77px 34px 0 0;transform:rotate(-7deg);color:#78856c}.intro-note svg{width:80px;height:53px;transform:rotate(7deg)}.intro-note span{font-family:var(--serif);font-size:17px;font-style:italic;line-height:1.5}.picker-layout{display:grid;grid-template-columns:1.16fr 1fr;gap:30px;align-items:stretch}.wheel-panel{background:#edf1e5;border:1px solid #e0e6d5;border-radius:18px;padding:24px 30px 26px;overflow:hidden;position:relative}.panel-topline{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:600;letter-spacing:1.8px;color:#68775d}.live-dot{height:5px;width:5px;border-radius:50%;background:#7d9a6c}.small-spark{margin-left:auto;font-size:22px;font-weight:400;line-height:10px}.wheel-stage{height:425px;display:flex;align-items:center;justify-content:center;position:relative}.wheel-assembly{width:374px;height:374px;position:relative;filter:drop-shadow(0 9px 9px #46593b12)}.wheel-rim{position:absolute;inset:0;border:1.5px solid #617655;border-radius:50%;padding:7px;background:#faf9ec;box-shadow:inset 0 0 0 4px #f4f3e5,0 0 0 6px #edf1e5,0 0 0 7px #cbd6bd}.wheel-rim svg{display:block;width:100%;height:100%;border-radius:50%;will-change:transform}.wheel-label{fill:#344b37;font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:-.3px}.wheel-label-empty{fill:#728467;opacity:.72;font-size:11px;font-weight:400;letter-spacing:.25px}.wheel-label-picked{opacity:.42}.wheel-pointer{position:absolute;left:calc(50% - 13px);top:-11px;width:26px;height:36px;background:#cb7d53;clip-path:polygon(0 0,100% 0,50% 100%);z-index:3;filter:drop-shadow(0 2px 2px #1c2a2220)}.wheel-pointer:after{content:"";position:absolute;top:3px;left:11px;height:5px;width:5px;border-radius:50%;background:#f8e9d0}.wheel-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:90px;width:90px;border-radius:50%;background:#f9f8e9;border:1px solid #829473;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 3px 6px #31462a15}.wheel-hub>span:first-child{color:#bd7a4e;font-size:16px;margin-bottom:1px}.wheel-hub>span:last-child{font-family:var(--serif);font-size:21px;line-height:.9;letter-spacing:-.6px;text-align:center}.decoration{position:absolute;color:#a6b690}.decoration-one{left:3px;top:63px;font-size:29px;transform:rotate(8deg)}.decoration-two{right:-2px;bottom:47px;font-size:23px}.decoration-three{left:0;bottom:54px;font-size:15px}.spin-area{max-width:380px;margin:0 auto;text-align:center}.spin-steps{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 17px}.step{height:21px;width:21px;border:1px solid #c9d1bf;border-radius:50%;display:grid;place-items:center;color:#8a9580;font-size:10px}.step.active{background:#3a5542;border-color:#3a5542;color:white}.step.complete{background:#dce7d3;border-color:#b9c9ad;color:#3a5542}.step-line{height:1px;background:#c9d1bf;width:17px}.step-description{font-size:11px;color:#6b7862;margin-left:5px}.spin-button{border:0;border-radius:7px;width:100%;height:54px;background:var(--green);color:#fafbf4;display:flex;gap:11px;align-items:center;justify-content:center;font-size:14px;font-weight:500;transition:background .2s,transform .2s;box-shadow:0 3px 0 #1e3d3020}.spin-button:not(:disabled):hover{background:#365e49;transform:translateY(-1px)}.spin-button svg{width:19px;height:19px}.button-arrow{margin-left:auto;font-size:20px;font-weight:400}.spin-button>svg{margin-right:auto}.spin-button{padding:0 19px}.spin-button:disabled{background:#6f836d}.spin-footnote{font-size:10px;color:#7f8975;margin:14px -10px 0}.list-panel{background:#fdfdf8;border:1px solid var(--line);border-radius:18px;padding:26px 26px 0;overflow:hidden}.list-heading{display:flex;align-items:center;justify-content:space-between}.list-heading .eyebrow{font-size:9px;color:#8a8c7d;letter-spacing:1.45px}h2{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.2;letter-spacing:-.6px;margin:7px 0}.list-heading h2 span{color:#d18457}.count-pill{background:#edf0e5;border:1px solid #e3e7d8;border-radius:20px;font-size:10px;letter-spacing:.7px;padding:6px 11px;color:#6a7b5c;margin-top:8px}.list-description{font-size:11px;color:#8a8d7f;margin:6px 0 19px}.book-row{display:flex;align-items:center;width:100%;padding:7px 0;gap:13px;border:0;border-bottom:1px solid #eeefe6;background:none;text-align:left;min-height:57px;transition:background .2s}.book-row:not(:disabled):hover{background:#f1f3ea}.book-number{font-size:10px;color:#a4a799;width:15px;flex-shrink:0;font-variant-numeric:tabular-nums}.book-cover{width:29px;height:40px;flex-shrink:0;position:relative;overflow:hidden;box-shadow:1px 2px 3px #253d3220;border-radius:1px;padding:3px;text-align:center;display:flex;flex-direction:column;justify-content:center;background:#bdca9b;color:#243926}.book-cover:after{content:"";position:absolute;left:2px;top:0;width:1px;height:100%;background:#ffffff40}.cover-type{font-family:var(--serif);font-size:8px;line-height:1.02;overflow-wrap:anywhere;position:relative;z-index:1}.cover-author{font-size:3px;letter-spacing:.3px;text-transform:uppercase;margin-top:4px}.cover-0{background:#e8a4c1;color:#31283c}.cover-1{background:#e7d7a4;color:#ae3930}.cover-2{background:linear-gradient(150deg,#e6a457 0 40%,#83a396 40% 72%,#274f59 72%);color:#213837}.cover-3{background:linear-gradient(100deg,#152d2c,#294c37);color:#d4be79}.book-cover img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;opacity:0}.book-cover.image-loaded img{opacity:1}.book-info{display:flex;flex-direction:column;gap:4px;min-width:0}.book-title{font-size:12px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.book-author{font-size:10px;color:#969889}.row-edit{margin-left:auto;color:#a8b09e;font-size:14px;opacity:0}.book-row:hover .row-edit,.book-row:focus-visible .row-edit{opacity:1}.empty-row{min-height:45px;padding:6px 0}.empty-cover{display:grid;place-items:center;flex-shrink:0;width:25px;height:30px;border:1px dashed #d5dacb;border-radius:3px;color:#b8c0ab;font-size:14px;margin:0 2px}.empty-title{font-size:11px;color:#a0a58f}.empty-dots{margin-left:auto;color:#c3c8b7;font-size:17px;letter-spacing:2px}.book-row:last-child{border-bottom:0}.list-footer{display:flex;align-items:center;gap:6px;margin:13px -26px 0;padding:15px 25px;border-top:1px solid var(--line);background:#fafbf4;font-size:9px;color:#909782}.list-footer svg{width:14px;height:14px;flex-shrink:0}.list-footer .text-button{margin-left:auto;font-size:10px;color:#687a5d}.results-section{margin-top:37px}.results-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.results-title .eyebrow{color:#949480;font-size:9px;letter-spacing:1.6px}.results-title h2{font-size:26px;margin:6px 0 0}.reset-button{display:flex;align-items:center;gap:6px;color:#6d7e65;font-size:11px;margin-top:16px}.reset-button:disabled{opacity:.45}.reset-button span{font-size:17px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.result-card{min-height:125px;border:1px dashed #d6dacb;border-radius:10px;display:flex;align-items:center;padding:22px;gap:18px;position:relative;background:#f7f8f0}.empty-result-icon{display:grid;place-items:center;width:49px;height:59px;border:1px dashed #d7ddcb;border-radius:4px;font-size:25px;color:#b1bea0;background:#f0f3e7;flex-shrink:0}.result-label{font-size:8px;letter-spacing:1.5px;color:#8d9780;font-weight:550}.result-card h3{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:-.25px;margin:8px 0 5px;color:#7f8d72}.result-card p{font-size:10px;color:#a0a591;margin:0}.empty-result-number{position:absolute;right:19px;top:17px;font-family:var(--serif);font-size:25px;color:#dfe3d3}.has-winner{border:1px solid #ccd7be;background:#f0f4e8}.has-winner h3{color:var(--ink);font-size:22px}.has-winner p{color:#7b8672}.cover-large{width:49px;height:72px;padding:5px}.cover-large .cover-type{font-size:13px}.cover-large .cover-author{font-size:5px}.result-star{margin-left:auto;align-self:flex-start;color:#bd7a4e;font-size:20px}.amazon-link{display:inline-block;font-size:10px;color:#4e7054;margin-top:11px;text-underline-offset:3px}.result-info{min-width:0;overflow-wrap:anywhere}.site-footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:37px;padding-top:21px;font-size:10px;color:#a0a38f}.site-footer>span:first-child{font-family:var(--serif);font-style:italic;font-size:13px;color:#818e72}.footer-flower{font-size:16px;margin-left:5px;vertical-align:middle;color:#b5bc9f}.picked-badge{margin-left:auto;font-size:8px;letter-spacing:.5px;background:#edf1e5;padding:5px 6px;border-radius:4px;color:#6f8663;white-space:nowrap}.picked-row .book-title{color:#8e9b81}.picked-row .book-cover{opacity:.6}
+dialog{border:1px solid #dce1d2;border-radius:16px;background:#fcfcf6;color:var(--ink);padding:30px;width:min(460px,calc(100% - 32px));max-height:90dvh;box-shadow:0 20px 100px #20312225}dialog::backdrop{background:#1d30274d;backdrop-filter:blur(4px)}.dialog-heading{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.dialog-heading .eyebrow{color:#879479;font-size:9px}.dialog-heading h2{font-size:30px;margin-top:8px}.icon-button{border:1px solid #e0e4d7;border-radius:50%;background:transparent;height:29px;width:29px;flex-shrink:0;font-size:21px;line-height:1;color:#718066}.dialog-description{font-size:12px;line-height:1.6;color:#818a76;margin:8px 0 24px}label{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin:18px 0 8px}label span{font-weight:400;color:#929b87;font-size:10px}input{width:100%;height:43px;border:1px solid #dce2d2;border-radius:5px;background:#fffef9;color:var(--ink);padding:10px 12px;font-size:12px}input:focus{outline:2px solid #829b70;outline-offset:2px}input::placeholder{color:#a1a794}.field-note{font-size:10px;line-height:1.6;color:#8a947e}.dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}.primary-button{background:var(--green);color:#f9faf3;border:0;border-radius:5px;padding:13px 18px;font-size:12px;display:flex;justify-content:space-between;gap:20px;align-items:center}.dialog-actions .primary-button{margin-left:auto}.delete-button{font-size:11px;color:#a2674a;background:none;border:0;padding:8px 0}.form-error{font-size:11px;color:#a95136;line-height:1.5}.how-steps{list-style:none;padding:0;counter-reset:how;margin:25px 0}.how-steps li{counter-increment:how;position:relative;padding-left:40px;margin-bottom:24px}.how-steps li:before{content:counter(how);position:absolute;left:0;top:-2px;width:25px;height:25px;display:grid;place-items:center;border:1px solid #cfd9c3;border-radius:50%;font-size:11px;color:#618053;background:#edf2e4}.how-steps strong{font-size:12px;font-weight:600}.how-steps p{color:#7e8974;font-size:12px;line-height:1.7;margin:8px 0}.full-width{width:100%;justify-content:center}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#2b4939;color:#fffef3;padding:14px 22px;border-radius:8px;box-shadow:0 4px 20px #1e322126;font-size:12px;line-height:1.6;z-index:10;max-width:calc(100vw - 32px);width:max-content;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}.toast.visible{opacity:1;transform:translate(-50%,0)}.sr-only{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.confetti-container{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti-piece{position:absolute;top:-20px;left:var(--x);width:7px;height:12px;animation:confetti-fall 3.2s ease-out var(--delay) both}.confetti-piece:nth-child(3n){border-radius:50%;height:7px}@keyframes confetti-fall{0%{transform:translate(0,-20px) rotate(0);opacity:1}90%{opacity:1}100%{transform:translate(var(--drift),105vh) rotate(var(--turn));opacity:0}}
+@media(min-width:1450px){.site-header{max-width:1440px}main{max-width:1240px}.intro{padding-top:55px;padding-bottom:43px}.wheel-stage{height:446px}.wheel-assembly{width:400px;height:400px}.list-panel{padding-top:29px}.book-row{min-height:59px}.empty-row{min-height:47px}}
+@media(max-width:1300px){main{margin:0 5%}.site-header{padding:0 5%}.picker-layout{gap:24px;grid-template-columns:1.13fr 1fr}.wheel-panel{padding-left:22px;padding-right:22px}.wheel-assembly{width:350px;height:350px}.wheel-stage{height:410px}.list-panel{padding-left:22px;padding-right:22px}.list-footer{margin-left:-22px;margin-right:-22px;padding-left:20px;padding-right:20px}}
+@media(max-width:1050px){.header-note{display:none}.intro-note{margin-right:0}.picker-layout{gap:18px;grid-template-columns:1.05fr 1fr}.wheel-panel{padding-left:18px;padding-right:18px}.wheel-assembly{width:310px;height:310px}.wheel-stage{height:410px}.list-panel{padding-left:18px;padding-right:18px}.list-heading h2{font-size:24px}.book-row{gap:10px}.list-footer{margin-left:-18px;margin-right:-18px;padding-left:16px;padding-right:16px;gap:3px;font-size:8px}.list-footer .text-button{font-size:9px}.spin-footnote{font-size:9px}.result-card{padding:18px;gap:13px}.result-card h3{font-size:18px}.empty-result-number{font-size:19px;right:12px}}
+@media(max-width:760px){.site-header{height:79px}.brand{font-size:28px}.brand-mark{font-size:36px}.header-right{gap:0}.how-button{font-size:11px}.intro{padding:33px 0 29px}.intro .eyebrow{font-size:9px}h1{font-size:47px;letter-spacing:-1.5px;margin:13px 0}.heading-spark{font-size:38px;margin-left:11px}.intro p{font-size:11px}.intro-note{display:none}.picker-layout{grid-template-columns:1fr;gap:23px}.wheel-panel{padding:24px 24px 25px}.wheel-stage{height:405px}.wheel-assembly{width:350px;height:350px}.panel-topline{font-size:8px;letter-spacing:1.5px}.spin-area{max-width:350px}.spin-footnote{font-size:10px}.list-panel{padding:25px 24px 0}.list-heading h2{font-size:27px}.list-description{font-size:12px;margin-top:8px}.book-row{min-height:64px;gap:15px}.book-cover{width:31px;height:44px}.book-title{font-size:13px}.book-author{font-size:11px}.empty-row{min-height:48px}.empty-title{font-size:12px}.list-footer{margin-left:-24px;margin-right:-24px;padding:16px 23px;font-size:9px;gap:7px}.list-footer .text-button{font-size:10px}.results-section{margin-top:31px}.results-heading{align-items:flex-start}.results-title h2{font-size:24px;max-width:210px}.reset-button{font-size:10px;gap:4px;margin-top:26px}.result-grid{grid-template-columns:1fr;gap:13px}.result-card{min-height:118px;padding:20px;gap:18px}.result-card h3{font-size:21px}.result-card p{font-size:11px}.result-label{font-size:8px}.empty-result-number{right:20px;font-size:25px}.site-footer{margin-top:29px;gap:20px;line-height:1.7}.site-footer>span:last-child{font-size:9px;max-width:180px;text-align:right}.cover-large{width:49px;height:72px}}
+@media(max-width:400px){h1{font-size:42px}.heading-spark{font-size:32px}.wheel-assembly{width:285px;height:285px}.wheel-stage{height:345px}.wheel-panel{padding-left:18px;padding-right:18px}.wheel-hub{width:76px;height:76px}.wheel-hub>span:last-child{font-size:18px}.spin-steps{gap:5px}.step-description{font-size:10px}.list-panel{padding-left:18px;padding-right:18px}.list-heading h2{font-size:25px}.list-footer{margin-left:-18px;margin-right:-18px;padding-left:16px;padding-right:16px;font-size:8px;gap:4px}.results-title h2{font-size:21px}.reset-button{font-size:9px}.result-card h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+  <script type="module">
+const SLOT_COUNT = 10;
+
+function eligibleBooks(books, picks) {
+  return books.filter(book => book.title.trim() && !picks.includes(book.id));
+}
+
+function randomIndex(length, random = () => crypto.getRandomValues(new Uint32Array(1))[0]) {
+  if (!Number.isInteger(length) || length < 1) throw new RangeError('At least one eligible book is required.');
+  const limit = 2 ** 32 - (2 ** 32 % length);
+  let value;
+  do { value = random(); } while (value >= limit);
+  return value % length;
+}
+
+function targetRotation(current, slotIndex) {
+  const target = (360 - (slotIndex + 0.5) * (360 / SLOT_COUNT)) % 360;
+  return current + 360 * 6 + ((target - current % 360 + 360) % 360);
+}
+
+function validState(value) {
+  return value && Array.isArray(value.books) && value.books.length === SLOT_COUNT
+    && value.books.every((book, i) => book && book.id === i + 1
+      && typeof book.title === 'string' && book.title.length <= 90
+      && typeof book.author === 'string' && book.author.length <= 80
+      && typeof book.cover === 'string' && book.cover.length <= 2000
+      && (!book.cover || /^https:\/\//i.test(book.cover)))
+    && Array.isArray(value.picks) && value.picks.length <= 2
+    && new Set(value.picks).size === value.picks.length
+    && value.picks.every(id => value.books.some(book => book.id === id && book.title.trim()));
+}
+
+
+const $ = selector => document.querySelector(selector);
+const STORAGE_KEY = 'plot-twist-books-v1';
+const seeds = [
+  ['Fruit Fly', 'Josh Silver', '1836431481'],
+  ['Good People', 'Patmeena Sabit', '0593801067'],
+  ['Whistler', 'Ann Patchett', '1037205316'],
+  ['The Reformatory', 'Tananarive Due', '1982188340'],
+];
+let books = Array.from({ length: SLOT_COUNT }, (_, index) => ({
+  id: index + 1, title: seeds[index]?.[0] || '', author: seeds[index]?.[1] || '',
+  cover: seeds[index] ? `https://images-na.ssl-images-amazon.com/images/P/${seeds[index][2]}.01.L.jpg` : '',
+}));
+let picks = [];
+let spinning = false;
+let rotation = 0;
+let editingId = null;
+let toastTimer;
+let storageNotice = '';
+
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    const state = JSON.parse(saved);
+    if (!validState(state)) throw new Error('The saved lineup is not valid.');
+    ({ books, picks } = state);
+  }
+} catch (error) {
+  console.error('Could not restore the saved book lineup:', error);
+  storageNotice = 'Your saved lineup could not be loaded. The starter books are shown.';
+}
+
+function notify(message) {
+  $('#toast').textContent = message;
+  $('#toast').classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 5500);
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ books, picks }));
+  } catch (error) {
+    console.error('Could not save the book lineup:', error);
+    notify('Your changes are here, but browser storage is unavailable. They will not survive a reload.');
+    $('.list-footer > span').textContent = 'Changes are not saved — browser storage is unavailable.';
+  }
+}
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function cover(book, large = false) {
+  const jacket = element('div', `book-cover cover-${(book.id - 1) % 4}${large ? ' cover-large' : ''}`);
+  const type = element('span', 'cover-type', book.title);
+  jacket.append(type, element('span', 'cover-author', book.author));
+  if (book.cover) {
+    const image = new Image();
+    image.alt = `${book.title} cover`;
+    image.referrerPolicy = 'no-referrer';
+    image.addEventListener('load', () => {
+      if (image.naturalWidth > 5 && image.naturalHeight > 5) jacket.classList.add('image-loaded');
+      else image.remove();
+    });
+    image.addEventListener('error', () => image.remove(), { once: true });
+    image.src = book.cover;
+    jacket.append(image);
+  }
+  return jacket;
+}
+
+function renderList() {
+  const list = $('#book-list');
+  list.replaceChildren();
+  books.forEach(book => {
+    const filled = !!book.title;
+    const picked = picks.includes(book.id);
+    const row = element('button', `book-row${filled ? '' : ' empty-row'}${picked ? ' picked-row' : ''}`);
+    row.type = 'button';
+    row.disabled = spinning;
+    row.setAttribute('aria-label', filled ? `Edit ${book.title}${picked ? ', selected this round' : ''}` : `Add suggestion ${book.id}`);
+    row.append(element('span', 'book-number', String(book.id).padStart(2, '0')));
+    if (filled) {
+      row.append(cover(book));
+      const info = element('span', 'book-info');
+      info.append(element('span', 'book-title', book.title), element('span', 'book-author', book.author || 'Author not added'));
+      row.append(info, element('span', picked ? 'picked-badge' : 'row-edit', picked ? 'PICKED ✓' : '↗'));
+    } else {
+      row.append(element('span', 'empty-cover', '+'), element('span', 'empty-title', 'Add a suggestion'), element('span', 'empty-dots', '···'));
+    }
+    row.addEventListener('click', () => openEditor(book.id));
+    list.append(row);
+  });
+  $('#book-count').textContent = `${books.filter(book => book.title).length} / 10`;
+}
+
+function svgElement(tag, attributes = {}, text) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function renderWheel() {
+  const svg = $('#wheel');
+  svg.replaceChildren();
+  const colors = ['#b2c7aa', '#e9e9cf', '#86a98d', '#d2ddbf', '#eef0dc', '#c4d6be', '#e5e9d3', '#a8c4ac', '#d4dec3', '#eff0dd'];
+  books.forEach((book, index) => {
+    const start = (index * 36 - 90) * Math.PI / 180;
+    const end = ((index + 1) * 36 - 90) * Math.PI / 180;
+    const point = angle => `${250 + 245 * Math.cos(angle)},${250 + 245 * Math.sin(angle)}`;
+    svg.append(svgElement('path', {
+      d: `M250,250 L${point(start)} A245,245 0 0,1 ${point(end)} Z`,
+      fill: picks.includes(book.id) ? '#d9dfcf' : colors[index], stroke: '#f8f8eb', 'stroke-width': '1.8',
+    }));
+    const angle = index * 36 - 72;
+    const flipped = angle > 90 && angle < 270;
+    const group = svgElement('g', { transform: `translate(250 250) rotate(${angle})` });
+    const text = svgElement('text', {
+      x: flipped ? -153 : 153, y: 1, transform: flipped ? 'rotate(180)' : '',
+      'text-anchor': 'middle', 'dominant-baseline': 'middle',
+      class: `wheel-label${!book.title ? ' wheel-label-empty' : ''}${picks.includes(book.id) ? ' wheel-label-picked' : ''}`,
+    });
+    const title = book.title || 'Your next read';
+    const words = title.split(' ');
+    const lines = [];
+    let line = '';
+    words.forEach(word => {
+      if ((line + ' ' + word).trim().length > 15 && line) {
+        lines.push(line);
+        line = word;
+      } else line = (line + ' ' + word).trim();
+    });
+    lines.push(line);
+    const visibleLines = lines.slice(0, 3);
+    if (lines.length > 3) visibleLines[2] = `${visibleLines[2].slice(0, 12)}…`;
+    visibleLines.forEach((part, i) => text.append(svgElement('tspan', {
+      x: flipped ? -153 : 153, dy: i ? 17 : -(visibleLines.length - 1) * 8.5,
+    }, part.length > 18 ? `${part.slice(0, 16)}…` : part)));
+    group.append(text);
+    svg.append(group);
+  });
+}
+
+function renderResults() {
+  [0, 1].forEach(index => {
+    const card = $(`#result-${index + 1}`);
+    const book = books.find(item => item.id === picks[index]);
+    card.replaceChildren();
+    card.classList.toggle('has-winner', !!book);
+    if (book) {
+      card.append(cover(book, true));
+      const info = element('div', 'result-info');
+      info.append(element('span', 'result-label', `PICK NO. 0${index + 1} · DESTINY HAS SPOKEN`), element('h3', '', book.title), element('p', '', book.author || 'Your book club pick'));
+      const link = element('a', 'amazon-link', 'Find on Amazon ↗');
+      link.href = `https://www.amazon.com/s?k=${encodeURIComponent(`${book.title} ${book.author} book`)}`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      info.append(link);
+      card.append(info, element('span', 'result-star', '✦'));
+    } else {
+      card.append(element('span', 'empty-result-icon', index ? '✧' : '✳'));
+      const info = element('div');
+      info.append(element('span', 'result-label', `PICK NO. 0${index + 1}`), element('h3', '', index ? 'Another story awaits…' : 'A new favorite awaits…'), element('p', '', index ? 'Your second spin will find its way here.' : 'Give the wheel a spin to meet book one.'));
+      card.append(info, element('span', 'empty-result-number', `0${index + 1}`));
+    }
+  });
+}
+
+function renderControls() {
+  const count = picks.length;
+  const eligible = eligibleBooks(books, picks);
+  $('#spin-button').disabled = spinning || count === 2 || eligible.length < (2 - count);
+  $('#spin-label').textContent = spinning ? 'A plot twist is coming…' : count === 2 ? 'Your next chapter is set' : `Spin for book ${count ? 'two' : 'one'}`;
+  $('#step-description').textContent = count === 2 ? 'Two books. A whole new chapter.' : count ? 'One more twist in the tale.' : 'First, a little serendipity.';
+  $('#step-1').className = `step ${count ? 'complete' : 'active'}`;
+  $('#step-1').textContent = count ? '✓' : '1';
+  $('#step-2').className = `step ${count === 2 ? 'complete' : count === 1 ? 'active' : ''}`;
+  $('#step-2').textContent = count === 2 ? '✓' : '2';
+  $('#wheel-status').textContent = spinning ? 'A GOOD STORY IS WORTH THE SUSPENSE' : count === 2 ? 'THE PAGES HAVE SPOKEN' : 'LET THE PAGES DECIDE';
+  $('#spin-footnote').textContent = eligible.length < (2 - count)
+    ? 'Add at least two books to pick your next two reads.'
+    : count === 2 ? 'Happy reading. We hope they become your favorites.' : 'Every book gets a fair chance. No repeats, promise.';
+  $('#reset-button').disabled = spinning || count === 0;
+  $('#edit-list').disabled = spinning;
+}
+
+function render() {
+  renderList();
+  renderWheel();
+  renderResults();
+  renderControls();
+}
+
+async function spin() {
+  if ($('#spin-button').disabled || spinning) return;
+  const eligible = eligibleBooks(books, picks);
+  const book = eligible[randomIndex(eligible.length)];
+  spinning = true;
+  renderList();
+  renderControls();
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const duration = reducedMotion ? 150 : 4800;
+  const wheel = $('#wheel');
+  const nextRotation = targetRotation(rotation, books.findIndex(item => item.id === book.id));
+  const animation = wheel.animate([
+    { transform: `rotate(${rotation}deg)` },
+    { transform: `rotate(${nextRotation}deg)` },
+  ], { duration, easing: 'cubic-bezier(0.13, 0.64, 0.12, 1)', fill: 'forwards' });
+  await animation.finished;
+  rotation = nextRotation;
+  wheel.style.transform = `rotate(${rotation}deg)`;
+  animation.cancel();
+  picks.push(book.id);
+  spinning = false;
+  save();
+  render();
+  $('#announcement').textContent = `Book ${picks.length}: ${book.title}${book.author ? ` by ${book.author}` : ''}. ${picks.length === 2 ? 'Both books have been chosen. Happy reading!' : 'Spin again to pick your second book.'}`;
+  celebrate(reducedMotion);
+}
+
+function celebrate(reducedMotion) {
+  if (reducedMotion) return;
+  const container = $('#confetti');
+  container.replaceChildren();
+  for (let i = 0; i < 45; i++) {
+    const piece = element('span', 'confetti-piece');
+    piece.style.setProperty('--x', `${Math.random() * 100}vw`);
+    piece.style.setProperty('--delay', `${Math.random() * 0.5}s`);
+    piece.style.setProperty('--drift', `${Math.random() * 220 - 110}px`);
+    piece.style.setProperty('--turn', `${Math.random() * 900}deg`);
+    piece.style.background = ['#86a98d', '#e0b583', '#c8d6b7', '#d87550'][i % 4];
+    container.append(piece);
+  }
+  setTimeout(() => container.replaceChildren(), 4200);
+}
+
+function openEditor(id) {
+  if (spinning) return;
+  const book = books.find(item => item.id === id);
+  editingId = id;
+  $('#edit-title').textContent = book.title ? 'Edit your suggestion' : 'Add a little possibility';
+  $('#book-title').value = book.title;
+  $('#book-author').value = book.author;
+  $('#book-cover').value = book.cover;
+  $('#remove-book').hidden = !book.title;
+  $('#form-error').textContent = '';
+  $('#edit-dialog').showModal();
+  $('#book-title').focus();
+}
+
+function resetPicksForEdit() {
+  if (picks.length) {
+    picks = [];
+    notify('Lineup updated. A fresh round is ready for your new suggestions.');
+  }
+}
+
+$('#edit-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const title = $('#book-title').value.trim();
+  const author = $('#book-author').value.trim();
+  const cover = $('#book-cover').value.trim();
+  if (!title) {
+    $('#form-error').textContent = 'Add a book title before saving.';
+    $('#book-title').focus();
+    return;
+  }
+  if (cover && !/^https:\/\//i.test(cover)) {
+    $('#form-error').textContent = 'Please use a secure HTTPS link for the cover.';
+    return;
+  }
+  const current = books.find(book => book.id === editingId);
+  if (current.title !== title || current.author !== author || current.cover !== cover) {
+    resetPicksForEdit();
+    Object.assign(current, { title, author, cover });
+    save();
+    render();
+  }
+  $('#edit-dialog').close();
+});
+$('#remove-book').addEventListener('click', () => {
+  resetPicksForEdit();
+  Object.assign(books.find(book => book.id === editingId), { title: '', author: '', cover: '' });
+  save();
+  render();
+  $('#edit-dialog').close();
+});
+$('#spin-button').addEventListener('click', spin);
+$('#reset-button').addEventListener('click', () => {
+  if (spinning) return;
+  picks = [];
+  save();
+  render();
+  $('#announcement').textContent = 'A fresh round is ready. Spin for your first book.';
+});
+$('#edit-list').addEventListener('click', () => openEditor(books.find(book => !book.title)?.id || 1));
+$('#how-button').addEventListener('click', () => $('#how-dialog').showModal());
+document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => $(`#${button.dataset.close}`).close()));
+document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+  if (event.target === dialog) {
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  }
+}));
+render();
+if (storageNotice) notify(storageNotice);
+
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Plot Twist home"><span class="brand-mark" aria-hidden="true">✳</span> plot twist<span class="brand-dot">.</span></a>
+    <div class="header-right"><span class="header-note">GOOD BOOKS. GREAT COMPANY.</span><button class="text-button how-button" id="how-button"><span class="circle-question">?</span> How it works</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow"><span class="tiny-star">✦</span> THE BOOK CLUB PICKER</div><h1>Leave your next chapter<br>up to <em>chance.</em><span class="heading-spark" aria-hidden="true">✳</span></h1><p>Ten suggestions. Two spins. Your next two great reads.</p></div>
+      <div class="intro-note"><svg viewBox="0 0 90 55" aria-hidden="true"><path d="M8 11c29 2 14 35 49 23 9-3 16-10 21-18M65 20l15-7-1 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>No debates.<br>Just a little destiny.</span></div>
+    </section>
+
+    <section class="picker-layout" aria-label="Book picker">
+      <div class="wheel-panel">
+        <div class="panel-topline"><span class="live-dot"></span><span id="wheel-status">LET THE PAGES DECIDE</span><span class="small-spark" aria-hidden="true">✧</span></div>
+        <div class="wheel-stage">
+          <span class="decoration decoration-one" aria-hidden="true">✧</span><span class="decoration decoration-two" aria-hidden="true">✳</span><span class="decoration decoration-three" aria-hidden="true">✧</span>
+          <div class="wheel-assembly">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <div class="wheel-rim"><svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="Roulette wheel with your book suggestions"></svg></div>
+            <div class="wheel-hub" aria-hidden="true"><span>✦</span><span>plot<br>twist.</span></div>
+          </div>
+        </div>
+        <div class="spin-area">
+          <div class="spin-steps"><span class="step active" id="step-1">1</span><span class="step-line"></span><span class="step" id="step-2">2</span><span class="step-description" id="step-description">First, a little serendipity.</span></div>
+          <button class="spin-button" id="spin-button"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M19.2 12a7.2 7.2 0 0 0-12.4-5L4 10m16 4-2.8 3A7.2 7.2 0 0 1 4.8 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="spin-label">Spin for book one</span><span class="button-arrow">↗</span></button>
+          <p class="spin-footnote" id="spin-footnote">Every book gets a fair chance. No repeats, promise.</p>
+        </div>
+      </div>
+
+      <aside class="list-panel">
+        <div class="list-heading"><div><div class="eyebrow">THE POSSIBILITIES</div><h2>Your bookish lineup<span>.</span></h2></div><span class="count-pill" id="book-count">4 / 10</span></div>
+        <p class="list-description">A few good stories. One very difficult choice.</p>
+        <div class="book-list" id="book-list"></div>
+        <div class="list-footer"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m6 9 3 3 5-6M5 3h10v14H5z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your lineup is saved on this device.</span><button class="text-button" id="edit-list">Edit list ↗</button></div>
+      </aside>
+    </section>
+
+    <section class="results-section" aria-label="Your selected books">
+      <div class="results-heading"><div class="results-title"><span class="eyebrow">THE NEXT CHAPTER</span><h2>Meet your next two reads.</h2></div><button class="text-button reset-button" id="reset-button" disabled><span aria-hidden="true">↻</span> Start a fresh round</button></div>
+      <div class="result-grid"><div class="result-card" id="result-1"></div><div class="result-card" id="result-2"></div></div>
+    </section>
+    <footer class="site-footer"><span>Less choosing. More reading.</span><span>Made for “just one more chapter” people. <span class="footer-flower">✳</span></span></footer>
+  </main>
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <div class="dialog-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h2 id="edit-title">Edit your suggestion</h2></div><button class="icon-button" type="button" data-close="edit-dialog" aria-label="Close editor">×</button></div>
+      <p class="dialog-description">The next great read starts with a suggestion.</p>
+      <label for="book-title">Book title <span>required</span></label><input id="book-title" name="title" maxlength="90" placeholder="What's on your reading list?" required>
+      <label for="book-author">Author</label><input id="book-author" name="author" maxlength="80" placeholder="Who wrote it?">
+      <label for="book-cover">Cover image URL <span>optional</span></label><input id="book-cover" name="cover" type="url" placeholder="https://…" maxlength="2000"><p class="field-note">Use a direct HTTPS image link, or leave blank for a bookish cover.</p>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="delete-button" id="remove-book">Remove book</button><button type="submit" class="primary-button">Save suggestion <span>↗</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="how-dialog">
+    <div class="dialog-heading"><div><div class="eyebrow">A LITTLE SERENDIPITY</div><h2>Let the pages decide.</h2></div><button class="icon-button" data-close="how-dialog" aria-label="Close instructions">×</button></div>
+    <ol class="how-steps"><li><strong>Build your lineup.</strong><p>Add up to 10 books. Four suggestions are here to get you started; titles and editions are editable.</p></li><li><strong>Give it a spin. Then another.</strong><p>Each added book has an equal chance. Empty spaces are never picked, and your first winner sits out the second spin.</p></li><li><strong>Turn the page together.</strong><p>Your two picks and lineup stay saved in this browser. Start a fresh round whenever you're ready.</p></li></ol>
+    <button class="primary-button full-width" data-close="how-dialog">Sounds like a plan ↗</button>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+  <div class="confetti-container" id="confetti" aria-hidden="true"></div>
+</body>
+</html>
