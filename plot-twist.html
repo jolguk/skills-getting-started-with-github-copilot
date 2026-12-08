@@ -56,14 +56,48 @@ function validState(value) {
 const $ = selector => document.querySelector(selector);
 const STORAGE_KEY = 'plot-twist-books-v1';
 const seeds = [
-  ['Fruit Fly', 'Josh Silver', '1836431481'],
+  ['Fruit Fly', 'Josh Silver', '1836431473'],
   ['Good People', 'Patmeena Sabit', '0593801067'],
   ['Whistler', 'Ann Patchett', '1037205316'],
   ['The Reformatory', 'Tananarive Due', '1982188340'],
+  ['The End of Everything', 'M. John Harrison', ''],
+  ['The Vanishing Half', 'Brit Bennett', '0525536299'],
 ];
+const knownCovers = [
+  {
+    titles: ['fruit fly'], author: 'Josh Silver',
+    urls: [
+      'https://images.penguinrandomhouse.com/cover/9798892426367',
+      'https://images-na.ssl-images-amazon.com/images/P/1836431473.01.L.jpg',
+      'https://covers.openlibrary.org/b/isbn/9781836431473-L.jpg?default=false',
+    ],
+  },
+  {
+    titles: ['the end of everything', 'the end of everythibf'], author: 'M. John Harrison',
+    urls: [
+      'https://images.penguinrandomhouse.com/cover/9798217438655',
+      'https://covers.openlibrary.org/b/isbn/9798217438655-L.jpg?default=false',
+    ],
+  },
+  {
+    titles: ['the vanishing half', 'the vanishjng half'], author: 'Brit Bennett',
+    urls: [
+      'https://images.penguinrandomhouse.com/cover/9780525536291',
+      'https://images-na.ssl-images-amazon.com/images/P/0525536299.01.L.jpg',
+      'https://covers.openlibrary.org/b/isbn/9780525536291-L.jpg?default=false',
+    ],
+  },
+];
+
+function matchingCover(title) {
+  const normalized = title.trim().toLowerCase().replace(/\s+/g, ' ');
+  return knownCovers.find(book => book.titles.includes(normalized));
+}
+
 let books = Array.from({ length: SLOT_COUNT }, (_, index) => ({
   id: index + 1, title: seeds[index]?.[0] || '', author: seeds[index]?.[1] || '',
-  cover: seeds[index] ? `https://images-na.ssl-images-amazon.com/images/P/${seeds[index][2]}.01.L.jpg` : '',
+  cover: matchingCover(seeds[index]?.[0] || '')?.urls[0]
+    || (seeds[index]?.[2] ? `https://images-na.ssl-images-amazon.com/images/P/${seeds[index][2]}.01.L.jpg` : ''),
 }));
 let picks = [];
 let spinning = false;
@@ -83,6 +117,18 @@ try {
   console.error('Could not restore the saved book lineup:', error);
   storageNotice = 'Your saved lineup could not be loaded. The starter books are shown.';
 }
+
+let updatedCovers = false;
+books.forEach(book => {
+  const known = matchingCover(book.title);
+  const oldFruitFlyCover = known?.titles[0] === 'fruit fly'
+    && /^https:\/\/images-na\.ssl-images-amazon\.com\/images\/P\/1836431481\.01\.L\.jpg$/.test(book.cover);
+  if (known && (!book.cover || oldFruitFlyCover)) {
+    book.cover = known.urls[0];
+    if (!book.author) book.author = known.author;
+    updatedCovers = true;
+  }
+});
 
 function notify(message) {
   $('#toast').textContent = message;
@@ -113,15 +159,28 @@ function cover(book, large = false) {
   const type = element('span', 'cover-type', book.title);
   jacket.append(type, element('span', 'cover-author', book.author));
   if (book.cover) {
+    const known = matchingCover(book.title);
+    const sources = known?.urls.includes(book.cover)
+      ? [book.cover, ...known.urls.filter(url => url !== book.cover)]
+      : [book.cover];
+    let sourceIndex = 0;
     const image = new Image();
     image.alt = `${book.title} cover`;
     image.referrerPolicy = 'no-referrer';
+    function tryNextSource() {
+      sourceIndex++;
+      if (sourceIndex < sources.length) image.src = sources[sourceIndex];
+      else {
+        image.remove();
+        jacket.title = 'Cover could not be loaded. Check your internet connection or add a cover URL in the editor.';
+      }
+    }
     image.addEventListener('load', () => {
       if (image.naturalWidth > 5 && image.naturalHeight > 5) jacket.classList.add('image-loaded');
-      else image.remove();
+      else tryNextSource();
     });
-    image.addEventListener('error', () => image.remove(), { once: true });
-    image.src = book.cover;
+    image.addEventListener('error', tryNextSource);
+    image.src = sources[0];
     jacket.append(image);
   }
   return jacket;
@@ -317,8 +376,9 @@ function resetPicksForEdit() {
 $('#edit-form').addEventListener('submit', event => {
   event.preventDefault();
   const title = $('#book-title').value.trim();
-  const author = $('#book-author').value.trim();
-  const cover = $('#book-cover').value.trim();
+  const known = matchingCover(title);
+  const author = $('#book-author').value.trim() || known?.author || '';
+  const cover = $('#book-cover').value.trim() || known?.urls[0] || '';
   if (!title) {
     $('#form-error').textContent = 'Add a book title before saving.';
     $('#book-title').focus();
@@ -362,6 +422,7 @@ document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('c
   }
 }));
 render();
+if (updatedCovers) save();
 if (storageNotice) notify(storageNotice);
 
 </script>
@@ -415,14 +476,14 @@ if (storageNotice) notify(storageNotice);
       <p class="dialog-description">The next great read starts with a suggestion.</p>
       <label for="book-title">Book title <span>required</span></label><input id="book-title" name="title" maxlength="90" placeholder="What's on your reading list?" required>
       <label for="book-author">Author</label><input id="book-author" name="author" maxlength="80" placeholder="Who wrote it?">
-      <label for="book-cover">Cover image URL <span>optional</span></label><input id="book-cover" name="cover" type="url" placeholder="https://…" maxlength="2000"><p class="field-note">Use a direct HTTPS image link, or leave blank for a bookish cover.</p>
+      <label for="book-cover">Cover image URL <span>optional</span></label><input id="book-cover" name="cover" type="url" placeholder="https://…" maxlength="2000"><p class="field-note">Fruit Fly, The End of Everything, and The Vanishing Half get covers automatically. For other books, add a direct HTTPS image link.</p>
       <p class="form-error" id="form-error" role="alert"></p>
       <div class="dialog-actions"><button type="button" class="delete-button" id="remove-book">Remove book</button><button type="submit" class="primary-button">Save suggestion <span>↗</span></button></div>
     </form>
   </dialog>
   <dialog id="how-dialog">
     <div class="dialog-heading"><div><div class="eyebrow">A LITTLE SERENDIPITY</div><h2>Let the pages decide.</h2></div><button class="icon-button" data-close="how-dialog" aria-label="Close instructions">×</button></div>
-    <ol class="how-steps"><li><strong>Build your lineup.</strong><p>Add up to 10 books. Four suggestions are here to get you started; titles and editions are editable.</p></li><li><strong>Give it a spin. Then another.</strong><p>Each added book has an equal chance. Empty spaces are never picked, and your first winner sits out the second spin.</p></li><li><strong>Turn the page together.</strong><p>Your two picks and lineup stay saved in this browser. Start a fresh round whenever you're ready.</p></li></ol>
+    <ol class="how-steps"><li><strong>Build your lineup.</strong><p>Add up to 10 books. A few suggestions are here to get you started; titles and editions are editable.</p></li><li><strong>Give it a spin. Then another.</strong><p>Each added book has an equal chance. Empty spaces are never picked, and your first winner sits out the second spin.</p></li><li><strong>Turn the page together.</strong><p>Your two picks and lineup stay saved in this browser. Start a fresh round whenever you're ready.</p></li></ol>
     <button class="primary-button full-width" data-close="how-dialog">Sounds like a plan ↗</button>
   </dialog>
   <div class="toast" id="toast" role="status"></div>
