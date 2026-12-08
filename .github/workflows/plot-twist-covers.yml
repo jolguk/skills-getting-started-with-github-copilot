@@ -1,0 +1,76 @@
+name: Fetch Plot Twist covers (one-time)
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Fetch and validate book artwork
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.error import URLError
+
+          sources = {
+              "fruit-fly": [
+                  "https://images.penguinrandomhouse.com/cover/9798892426367",
+                  "https://images-na.ssl-images-amazon.com/images/P/1836431473.01.L.jpg",
+                  "https://covers.openlibrary.org/b/isbn/9781836431473-L.jpg?default=false",
+              ],
+              "end-of-everything": [
+                  "https://images.penguinrandomhouse.com/cover/9798217438655",
+                  "https://images-na.ssl-images-amazon.com/images/P/B0H9GQ1DBC.01.L.jpg",
+                  "https://covers.openlibrary.org/b/isbn/9798217438655-L.jpg?default=false",
+              ],
+              "vanishing-half": [
+                  "https://images.penguinrandomhouse.com/cover/9780525536291",
+                  "https://images-na.ssl-images-amazon.com/images/P/0525536299.01.L.jpg",
+                  "https://covers.openlibrary.org/b/isbn/9780525536291-L.jpg?default=false",
+              ],
+          }
+          output = Path("book-covers")
+          output.mkdir()
+          manifest = {}
+          failures = []
+          for slug, urls in sources.items():
+              for url in urls:
+                  try:
+                      with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as response:
+                          data = response.read(2_000_001)
+                      if data.startswith(b"\xff\xd8\xff"):
+                          extension, mime = ".jpg", "image/jpeg"
+                      elif data.startswith(b"\x89PNG\r\n\x1a\n"):
+                          extension, mime = ".png", "image/png"
+                      elif data.startswith(b"RIFF") and data[8:12] == b"WEBP":
+                          extension, mime = ".webp", "image/webp"
+                      else:
+                          raise ValueError("Response is not a JPEG, PNG, or WebP image")
+                      if not 1024 < len(data) <= 2_000_000:
+                          raise ValueError(f"Unexpected image size: {len(data)} bytes")
+                      filename = slug + extension
+                      (output / filename).write_bytes(data)
+                      manifest[slug] = {"file": filename, "mime": mime, "source": url}
+                      print(f"Downloaded {slug}: {len(data)} bytes from {url}", flush=True)
+                      break
+                  except (URLError, TimeoutError, ValueError, OSError) as error:
+                      print(f"Could not use {url}: {error}", flush=True)
+              else:
+                  failures.append(slug)
+          (output / "manifest.json").write_text(json.dumps(manifest, indent=2))
+          if failures:
+              raise RuntimeError("No artwork was retrieved for: " + ", ".join(failures))
+      - name: Save cover images for the standalone app
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plot-twist-book-covers
+          path: book-covers/
+          retention-days: 1
+          if-no-files-found: error
