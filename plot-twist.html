@@ -60,6 +60,8 @@ const bundledCovers = JSON.parse($('#bundled-covers').textContent);
 const additions = [
   { flag: 'persiansAdded', title: 'The Persians', author: 'Sanam Mahloudji' },
   { flag: 'johnOfJohnAdded', title: 'John of John', author: 'Douglas Stuart' },
+  { flag: 'kinAdded', title: 'Kin', author: 'Tayari Jones' },
+  { flag: 'projectHailMaryAdded', title: 'Project Hail Mary', author: 'Andy Weir' },
 ];
 const seeds = [
   ['Fruit Fly', 'Josh Silver', '1836431473'],
@@ -541,7 +543,7 @@ else if (lineupNotice && migrationSaved) notify(lineupNotice);
       <div class="results-heading"><div class="results-title"><span class="eyebrow">THE NEXT CHAPTER</span><h2>Meet your next two reads.</h2></div><button class="text-button reset-button" id="reset-button" disabled><span aria-hidden="true">↻</span> Start a fresh round</button></div>
       <div class="result-grid"><div class="result-card" id="result-1"></div><div class="result-card" id="result-2"></div></div>
     </section>
-    <footer class="site-footer"><span>Less choosing. More reading.<small class="app-version">Version 1.4</small></span><span>Made for “just one more chapter” people. <span class="footer-flower">✳</span></span></footer>
+    <footer class="site-footer"><span>Less choosing. More reading.<small class="app-version">Version 1.5</small></span><span>Made for “just one more chapter” people. <span class="footer-flower">✳</span></span></footer>
   </main>
   <dialog id="edit-dialog">
     <form id="edit-form">
