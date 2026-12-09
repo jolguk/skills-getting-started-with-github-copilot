@@ -99,6 +99,34 @@ const knownCovers = [
       'https://covers.openlibrary.org/b/isbn/9780525536291-L.jpg?default=false',
     ],
   },
+  {
+    key: 'john-of-john',
+    titles: ['john of john'], author: 'Douglas Stuart',
+    urls: [
+      'https://images.penguinrandomhouse.com/cover/9781039059276',
+      'https://images-na.ssl-images-amazon.com/images/P/1039059279.01.L.jpg',
+      'https://images-na.ssl-images-amazon.com/images/P/1035086956.01.L.jpg',
+      'https://covers.openlibrary.org/b/isbn/9781039059276-L.jpg?default=false',
+    ],
+  },
+  {
+    key: 'kin',
+    titles: ['kin'], author: 'Tayari Jones',
+    urls: [
+      'https://images.penguinrandomhouse.com/cover/9780525659181',
+      'https://images-na.ssl-images-amazon.com/images/P/0525659188.01.L.jpg',
+      'https://covers.openlibrary.org/b/isbn/9780525659181-L.jpg?default=false',
+    ],
+  },
+  {
+    key: 'project-hail-mary',
+    titles: ['project hail mary'], author: 'Andy Weir',
+    urls: [
+      'https://images.penguinrandomhouse.com/cover/9780593135204',
+      'https://images-na.ssl-images-amazon.com/images/P/0593135202.01.L.jpg',
+      'https://covers.openlibrary.org/b/isbn/9780593135204-L.jpg?default=false',
+    ],
+  },
 ];
 
 function matchingCover(title) {
@@ -543,7 +571,7 @@ else if (lineupNotice && migrationSaved) notify(lineupNotice);
       <div class="results-heading"><div class="results-title"><span class="eyebrow">THE NEXT CHAPTER</span><h2>Meet your next two reads.</h2></div><button class="text-button reset-button" id="reset-button" disabled><span aria-hidden="true">↻</span> Start a fresh round</button></div>
       <div class="result-grid"><div class="result-card" id="result-1"></div><div class="result-card" id="result-2"></div></div>
     </section>
-    <footer class="site-footer"><span>Less choosing. More reading.<small class="app-version">Version 1.5</small></span><span>Made for “just one more chapter” people. <span class="footer-flower">✳</span></span></footer>
+    <footer class="site-footer"><span>Less choosing. More reading.<small class="app-version">Version 1.6</small></span><span>Made for “just one more chapter” people. <span class="footer-flower">✳</span></span></footer>
   </main>
   <dialog id="edit-dialog">
     <form id="edit-form">
